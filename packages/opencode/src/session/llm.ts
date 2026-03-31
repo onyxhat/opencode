@@ -166,7 +166,7 @@ export namespace LLM {
                 content: x,
               }),
             ),
-            ...input.messages,
+            ...input.messages.filter((m) => m.role !== "system"),
           ]
 
     const params = await Plugin.trigger(
